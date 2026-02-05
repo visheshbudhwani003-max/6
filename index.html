@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Siddhi's Hug Day 🫂</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            touch-action: none;
+            transition: background-color 1s ease;
+        }
+
+        .handwritten { font-family: 'Gaegu', cursive; }
+
+        .section {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .section.active { display: flex; opacity: 1; }
+
+        /* HUG INTERACTION */
+        .hug-zone {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(20px);
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .circle-me { width: 140px; height: 140px; background: #3b82f6; transform: translateX(-50px); opacity: 0.6; }
+        .circle-you { width: 140px; height: 140px; background: #ec4899; transform: translateX(50px); opacity: 0.6; }
+
+        .holding .circle-me, .holding .circle-you { transform: translateX(0); background: #f43f5e; opacity: 0.8; width: 180px; height: 180px; }
+
+        .progress-ring { position: absolute; width: 300px; height: 300px; transform: rotate(-90deg); }
+        .progress-ring circle {
+            fill: transparent;
+            stroke: #f43f5e;
+            stroke-width: 4;
+            stroke-dasharray: 880;
+            stroke-dashoffset: 880;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        /* POLAROID */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transform: rotate(-2deg);
+            max-width: 280px;
+        }
+
+        /* HEART SYNC */
+        .sync-heart {
+            font-size: 100px;
+            filter: drop-shadow(0 0 20px rgba(244, 63, 94, 0.5));
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .pulse-anim { animation: pulse-rhythm 1.2s infinite ease-in-out; }
+        @keyframes pulse-rhythm {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        .warmth-particle {
+            position: absolute;
+            background: radial-gradient(circle, #fb7185, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .btn-rose {
+            background: #f43f5e;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 99px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+            transition: transform 0.2s;
+        }
+        .btn-rose:active { transform: scale(0.95); }
+    </style>
+</head>
+<body id="bg">
+
+    <!-- SECTION 1: THE HUG -->
+    <div id="section-1" class="section active">
+        <h1 class="text-4xl font-bold handwritten mb-4 text-rose-200">The Ultimate Hug</h1>
+        <p class="text-slate-400 text-sm mb-12">Hold down to wrap her in warmth</p>
+        
+        <div class="hug-zone" id="hug-trigger" 
+             onmousedown="startHug()" onmouseup="endHug()" 
+             ontouchstart="startHug()" ontouchend="endHug()">
+            
+            <svg class="progress-ring">
+                <circle id="progress-circle" r="140" cx="150" cy="150"></circle>
+            </svg>
+            
+            <div class="circle circle-me"></div>
+            <div class="circle circle-you"></div>
+            <div class="z-10 text-7xl transition-transform duration-500" id="hug-emoji">🫂</div>
+        </div>
+
+        <p class="mt-12 text-xs uppercase tracking-[0.3em] text-rose-500/50">Don't let go...</p>
+    </div>
+
+    <!-- SECTION 2: THE MEMORY -->
+    <div id="section-2" class="section">
+        <h2 class="text-3xl font-bold handwritten text-rose-300 mb-8">A Hug to Remember</h2>
+        
+        <div class="polaroid">
+            <!-- Replace with your favorite photo URL -->
+            <img src="https://lh3.googleusercontent.com/pw/AP1GczMpsD9RMsSgo8CObzcSGwclCmOOgg1HA8mrZIiJ0qgTxGYcfZ1CPiPoHwNtKjwFrbNFOp2PKry0f0xIjdYtaokmdldi2X9PSJiQa1iJI4UO8Dxza4cFGDqLd_d-HKePrv-OJdSwfMvNUGr5i4u_sE4=w666-h888-s-no-gm?authuser=0" class="w-full h-64 object-cover rounded-sm">
+            <p class="mt-4 text-center text-slate-800 handwritten text-xl">My favorite place to be. ❤️</p>
+        </div>
+
+        <button onclick="showNext(3)" class="mt-12 btn-rose">Continue the Connection</button>
+    </div>
+
+    <!-- SECTION 3: HEARTBEAT SYNC -->
+    <div id="section-3" class="section">
+        <h2 class="text-3xl font-bold handwritten text-rose-300 mb-2">Heartbeat Sync</h2>
+        <p class="text-slate-400 text-xs mb-12">Tap the heart in rhythm with its beat</p>
+
+        <div id="sync-target" class="sync-heart pulse-anim" onclick="handleSyncTap()">❤️</div>
+        
+        <div class="mt-12 w-48 h-2 bg-white/10 rounded-full overflow-hidden">
+            <div id="sync-progress" class="h-full bg-rose-500 w-0 transition-all duration-300"></div>
+        </div>
+        <p id="sync-status" class="mt-4 text-rose-400 font-bold text-sm tracking-widest uppercase">Syncing...</p>
+    </div>
+
+    <!-- SECTION 4: FINAL MESSAGE -->
+    <div id="section-4" class="section">
+        <div class="bg-white/5 backdrop-blur-xl p-8 rounded-[2rem] border border-white/10 max-w-sm">
+            <div class="text-6xl mb-6">💖</div>
+            <h2 class="text-3xl font-bold handwritten text-rose-300 mb-4">Hearts Synced!</h2>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                "No matter the distance, our hearts beat at the same pace. This hug isn't just for today—it's for every moment I can't be there to hold you in person."
+            </p>
+            <div class="pt-4 border-t border-white/10 italic text-xs text-rose-400">
+                With all my love, Vishesh
+            </div>
+        </div>
+        <button onclick="location.reload()" class="mt-10 text-white/20 text-xs underline">Start over</button>
+    </div>
+
+    <script>
+        let hugInterval;
+        let progress = 0;
+        const maxProgress = 100;
+        const circle = document.getElementById('progress-circle');
+        const circumference = 2 * Math.PI * 140;
+        
+        function showNext(num) {
+            document.querySelectorAll('.section').forEach(s => {
+                s.classList.remove('active');
+                setTimeout(() => s.style.display = 'none', 800);
+            });
+            setTimeout(() => {
+                const next = document.getElementById('section-' + num);
+                next.style.display = 'flex';
+                setTimeout(() => next.classList.add('active'), 50);
+            }, 800);
+        }
+
+        // --- SECTION 1: HUG ---
+        function startHug() {
+            document.body.classList.add('holding');
+            document.getElementById('bg').style.backgroundColor = '#450a0a';
+            document.getElementById('hug-emoji').style.transform = 'scale(1.2)';
+            hugInterval = setInterval(() => {
+                progress += 1.5;
+                circle.style.strokeDashoffset = circumference - (progress / maxProgress) * circumference;
+                createParticle();
+                if (progress >= maxProgress) {
+                    clearInterval(hugInterval);
+                    if(navigator.vibrate) navigator.vibrate([50, 50, 50]);
+                    showNext(2);
+                }
+            }, 30);
+        }
+
+        function endHug() {
+            if (progress < maxProgress) {
+                document.body.classList.remove('holding');
+                document.getElementById('bg').style.backgroundColor = '#0f172a';
+                document.getElementById('hug-emoji').style.transform = 'scale(1)';
+                clearInterval(hugInterval);
+                progress = 0;
+                circle.style.strokeDashoffset = circumference;
+            }
+        }
+
+        // --- SECTION 3: SYNC ---
+        let syncCount = 0;
+        function handleSyncTap() {
+            syncCount += 20;
+            const bar = document.getElementById('sync-progress');
+            const status = document.getElementById('sync-status');
+            const heart = document.getElementById('sync-target');
+            
+            bar.style.width = syncCount + '%';
+            
+            // Interaction effect
+            heart.style.transform = 'scale(1.4)';
+            setTimeout(() => heart.style.transform = '', 100);
+            
+            if(navigator.vibrate) navigator.vibrate(40);
+
+            if(syncCount >= 100) {
+                status.innerText = "FULLY SYNCED";
+                status.classList.add('text-green-400');
+                setTimeout(() => showNext(4), 1000);
+            }
+        }
+
+        // --- UTILS ---
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'warmth-particle';
+            const size = Math.random() * 30 + 10 + 'px';
+            p.style.width = size; p.style.height = size;
+            const trigger = document.getElementById('hug-trigger').getBoundingClientRect();
+            p.style.left = trigger.left + trigger.width/2 + (Math.random() - 0.5) * 80 + 'px';
+            p.style.top = trigger.top + trigger.height/2 + (Math.random() - 0.5) * 80 + 'px';
+            document.body.appendChild(p);
+            const anim = p.animate([{ transform: 'translate(0, 0) scale(1)', opacity: 0.5 }, { transform: `translate(${(Math.random()-0.5)*200}px, ${(Math.random()-0.5)*200}px) scale(0)`, opacity: 0 }], { duration: 1500 });
+            anim.onfinish = () => p.remove();
+        }
+
+        window.oncontextmenu = (e) => e.preventDefault();
+    </script>
+</body>
+</html>
